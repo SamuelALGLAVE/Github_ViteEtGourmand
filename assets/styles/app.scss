@@ -2,3 +2,30 @@
 
 @import '../../vendor/twbs/bootstrap/scss/bootstrap';
 
+.navbar-brand img {
+    height: 100px;
+    width: auto;
+}
+
+.nav-link {
+    font-family: 'inria', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #000000;
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh; /* ou 100vh */
+}
+
+main {
+    flex: 1; /* occupe l'espace disponible et pousse le footer en bas */
+}
+
