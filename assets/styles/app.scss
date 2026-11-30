@@ -12,20 +12,57 @@
     font-size: 1.1rem;
     font-weight: 600;
     color: #000000;
-}
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+
 }
 
+.presentation-text {
+    font-family: 'cambria', serif;
+    font-style: italic;
+    max-width: 700px;
+    padding: 2rem;
+    text-align: center;
+    margin: 0 auto;
+}
+
+.comment-text {
+    font-family: 'cantarell', serif;
+    font-weight: bold;
+    max-width: 700px;
+    padding: 2rem;
+    text-align: center;
+    margin: 0 auto;
+}
+
+
+html,
 body {
+    height: 100%;
+    margin: 0;
+}
+
+.page-layout {
     display: flex;
     flex-direction: column;
-    min-height: 100dvh; /* ou 100vh */
+    min-height: 100vh;
 }
 
-main {
-    flex: 1; /* occupe l'espace disponible et pousse le footer en bas */
+.page-content {
+    flex: 1 0 auto;
 }
 
+
+$footer-min-height: 120px;
+
+
+
+footer {
+    min-height: $footer-min-height;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+
+    > .row {
+        flex: 1;
+        align-items: center;
+    }
+}
