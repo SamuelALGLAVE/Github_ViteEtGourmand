@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block body %}
+    <form method="post">
+        {#  {% if error %}
+            <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+        {% endif %}
+        #}
+
+
+        <h1 class="h3 page-title ">Connexion</h1>
+        <label for="username" class="d-block text-center">E-mail</label>
+        <input type="email"  name="_username" id="username" class="form-control w-50 mx-auto input" autocomplete="email" required autofocus>
+        {#<input type="email" value="{{ last_username }}" name="_username" id="username" class="form-control" autocomplete="email" required autofocus>#}
+
+        <label for="password" class="d-block text-center">Mot de passe</label>
+        <input type="password" name="_password" id="password" class="form-control w-50 mx-auto input" autocomplete="current-password" required>
+        {#<input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">#}
+
+        {#
+        Uncomment this section and add a remember_me option below your firewall to activate remember me functionality.
+        See https://symfony.com/doc/current/security/remember_me.html
+
+        <div class="checkbox mb-3">
+            <input type="checkbox" name="_remember_me" id="_remember_me">
+            <label for="_remember_me">Remember me</label>
+        </div>
+        #}
+        <br>
+        <button class="btn btn-lg btn-primary" type="submit">
+            Se connecter
+        </button>
+    </form>
+{% endblock %}
