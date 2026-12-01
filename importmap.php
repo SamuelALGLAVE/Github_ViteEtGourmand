@@ -35,4 +35,11 @@ return [
         'version' => '5.3.9',
         'type' => 'css',
     ],
+    'nouislider' => [
+        'version' => '15.8.1',
+    ],
+    'nouislider/dist/nouislider.min.css' => [
+        'version' => '15.8.1',
+        'type' => 'css',
+    ],
 ];

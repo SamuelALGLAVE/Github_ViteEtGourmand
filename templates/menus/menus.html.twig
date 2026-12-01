@@ -1,0 +1,154 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Menus{% endblock %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="../../assets/vendor/nouislider/dist/nouislider.min.css"/>
+{% endblock %}
+
+
+{% block body %}
+    <h1 class="h3 page-title ">Menus</h1>
+
+    <div class="row bg-light" data-bs-theme="light">
+        <div class="col-6 col-lg-1 d-flex align-items-center">
+            <p>Filtres</p>
+        </div>
+
+        <div class="col-6 col-lg-1">
+            <label for="categorie-filtre">Prix maximum </label>
+            <label for="priceFilter"></label><select id="priceFilter" class="form-select w-auto mb-3">
+                <option value="noMaxPrice">Indifférent</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="75">75</option>
+                <option value="100">100</option>
+
+            </select>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <label for="customRange" class="form-label">
+                Fourchette de prix :
+            </label>
+            <div id="slider"></div>
+        </div>
+
+
+        <div class="col-6 col-lg-1">
+            <label for="categorie-filtre">Thème</label>
+            <select id="priceFilter" class="form-select w-auto mb-3">
+                <option value="noThemeSelected">Indifférent</option>
+                <option value="Normal">Normal</option>
+                <option value="Noël">Noël</option>
+                <option value="Automne">Automne</option>
+            </select>
+        </div>
+
+
+        <div class="col-6 col-lg-1">
+            <label for="categorie-filtre">Régime</label>
+            <select id="priceFilter" class="form-select w-auto mb-3">
+                <option value="noDietSelected">Indifférent</option>
+                <option value="Omnivore">Omnivore</option>
+                <option value="Végétarien">Végétarien</option>
+                <option value="Végan">Végan</option>
+            </select>
+        </div>
+
+
+        <div class="col-6 col-lg-1">
+            <label for="categorie-filtre">Nombre de personnes minimal</label>
+            <select id="priceFilter" class="form-select w-auto mb-3">
+                <option value="nomaxGuestSelected">Indifférent</option>
+                <option value="Omnivore">2</option>
+                <option value="Végétarien">4</option>
+            </select>
+        </div>
+
+
+    </div>
+
+    <br>
+
+    <div class="row">
+        <div class="col-12 col-lg-4 bg-light menu-div" data-bs-theme="light">
+            <h2 class=" menu-title">Menu d'Automne omnivore</h2>
+            <p>Description : Description : ce menu est composé de plats chauds et consistants et propose des entrées
+                chaudes avec des légumes de saison et des viandes sélectionnées.</p>
+            <br>
+            <p>Thème : classique</p>
+            <br>
+            <p>Entrées : beignets de légumes - mini salade césar- légume crus rapés de saison
+                Plats : Poulet avec pommes de terre et haricots verts, poisson avec frites et légumes de saison,
+                oeufs au plat avec choux de Bruxelles
+                Desserts : Moelleux au chocolat, coupe de fruit</p>
+            <br>
+            <p>Nombre de personnes minimal : 4</p>
+            <br>
+            <p>
+                Prix pour nombre de personnes minimal : 80€</p>
+            <br>
+            <p>Régime : omnivore</p>
+            <br>
+            <p>Allergènes : aucun</p>
+            <br>
+            <p>Condition : A commander au plus tard la veille à 19h.</p>
+            <br>
+            <p>Stock : 5</p>
+        </div>
+
+        <div class="col-12 col-lg-4 bg-light menu-div" data-bs-theme="light">
+            <h2 class=" menu-title">Menu d'Automne omnivore</h2>
+            <p>Description : Description : ce menu est composé de plats chauds et consistants et propose des entrées
+                chaudes avec des légumes de saison et des viandes sélectionnées.</p>
+            <br>
+            <p>Thème : classique</p>
+            <br>
+            <p>Entrées : beignets de légumes - mini salade césar- légume crus rapés de saison
+                Plats : Poulet avec pommes de terre et haricots verts, poisson avec frites et légumes de saison,
+                oeufs au plat avec choux de Bruxelles
+                Desserts : Moelleux au chocolat, coupe de fruit</p>
+            <br>
+            <p>Nombre de personnes minimal : 4</p>
+            <br>
+            <p>
+                Prix pour nombre de personnes minimal : 80€</p>
+            <br>
+            <p>Régime : omnivore</p>
+            <br>
+            <p>Allergènes : aucun</p>
+            <br>
+            <p>Condition : A commander au plus tard la veille à 19h.</p>
+            <br>
+            <p>Stock : 5</p>
+        </div>
+
+        <div class="col-12 col-lg-4 bg-light menu-div" data-bs-theme="light">
+            <h2 class=" menu-title">Menu d'Automne omnivore</h2>
+            <p>Description : Description : ce menu est composé de plats chauds et consistants et propose des entrées
+                chaudes avec des légumes de saison et des viandes sélectionnées.</p>
+            <br>
+            <p>Thème : classique</p>
+            <br>
+            <p>Entrées : beignets de légumes - mini salade césar- légume crus rapés de saison
+                Plats : Poulet avec pommes de terre et haricots verts, poisson avec frites et légumes de saison,
+                oeufs au plat avec choux de Bruxelles
+                Desserts : Moelleux au chocolat, coupe de fruit</p>
+            <br>
+            <p>Nombre de personnes minimal : 4</p>
+            <br>
+            <p>
+                Prix pour nombre de personnes minimal : 80€</p>
+            <br>
+            <p>Régime : omnivore</p>
+            <br>
+            <p>Allergènes : aucun</p>
+            <br>
+            <p>Condition : A commander au plus tard la veille à 19h.</p>
+            <br>
+            <p>Stock : 5</p>
+        </div>
+    </div>
+{% endblock %}

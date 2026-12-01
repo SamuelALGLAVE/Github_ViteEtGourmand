@@ -2,6 +2,7 @@
 
 @import '../../vendor/twbs/bootstrap/scss/bootstrap';
 
+@import '../vendor/nouislider/dist/nouislider.min.css';
 .navbar-brand img {
     height: 100px;
     width: auto;
@@ -15,7 +16,18 @@
 
 }
 
+
+.menu-div {
+    margin-left: 20px; /* ou en %, rem, em, auto */
+}
 .page-title {
+    text-align: center;
+    font-family: 'Wendy One', serif;
+    color: $light-orange;
+}
+
+
+.menu-title {
     text-align: center;
     font-family: 'Wendy One', serif;
     color: $light-orange;
@@ -90,4 +102,9 @@ footer {
         flex: 1;
         align-items: center;
     }
+}
+
+.noUi-horizontal .noUi-tooltip {
+    top: auto !important;
+    bottom: -35px !important;
 }
