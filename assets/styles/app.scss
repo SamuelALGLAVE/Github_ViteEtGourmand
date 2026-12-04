@@ -18,7 +18,9 @@
 
 
 .menu-div {
-    height: 1000px
+    height: 1000px;
+    display: flex;
+    flex-direction: column;
 }
 .page-title {
     text-align: center;
@@ -38,6 +40,23 @@
 
     object-fit: cover;
 }
+
+.command-button {
+    text-align: left;
+    font-family: 'Wendy One', serif;
+    color: $light-orange;
+    font-size: 1.5rem;
+
+
+
+}
+
+
+.container {
+
+    margin-top: auto;
+}
+
 
 .presentation-text {
     font-family: 'cambria', serif;
