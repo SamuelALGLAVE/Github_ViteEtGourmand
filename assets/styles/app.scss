@@ -35,6 +35,12 @@
     color: $light-orange;
 }
 
+.menu-title-command {
+    text-align: left;
+    font-family: 'Wendy One', serif;
+    color: $light-orange;
+}
+
 .menu-image {
     width: 100%;
 
@@ -47,8 +53,12 @@
     color: $light-orange;
     font-size: 1.5rem;
 
+}
 
 
+.product-number {
+    width: 100%;       /* ou 250px, 20rem, etc. */
+    max-width: 50px;  /* optionnel : limite la largeur max */
 }
 
 

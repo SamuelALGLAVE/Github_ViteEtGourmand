@@ -1,0 +1,84 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Commander menu{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="../../assets/vendor/nouislider/dist/nouislider.min.css"/>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <!-- Icônes Bootstrap -->
+    <link rel="stylesheet" href="https://jsdelivr.net">
+{% endblock %}
+
+
+{% block body %}
+
+    <h1 class="h3 page-title ">Commander menu</h1>
+    <h2 class=" menu-title-command">Menu d'Automne omnivore</h2>
+
+<div>
+    <span>Nombre de menus (20€ par unité)</span>
+    <input id="menu-quantity" class="product-number" type="number" >
+</div>
+<br>
+    <h3>Entrées</h3>
+
+
+    <ul>
+
+        <li>
+            <div>
+                <span>Beignets de légumes</span>
+                <input class="product-number" type="number">
+            </div>
+        </li>
+        <li>
+            <span>Mini salade césar</span>
+            <input class="product-number" type="number">
+        </li>
+        <li>
+            <span>Légumes crus rapés de saison</span>
+            <input class="product-number" type="number">
+        </li>
+    </ul>
+    <h3>Plats</h3>
+    <ul>
+        <li>
+            <div>
+                <span>Poulet avec pommes de terre et haricots verts</span>
+                <input class="product-number" type="number">
+            </div>
+        </li>
+        <li>
+            <span>Poisson avec frites et légumes de saison</span>
+            <input class="product-number" type="number">
+        </li>
+        <li>
+            <span>Oeufs au plat avec choux de Bruxelles</span>
+            <input class="product-number" type="number">
+        </li>
+    </ul>
+    <h3>Desserts</h3>
+    <ul>
+        <li>
+            <div>
+                <span>Moelleux au chocolat</span>
+                <input class="product-number" type="number">
+            </div>
+        </li>
+        <li>
+            <span>Coupe de fruit</span>
+            <input class="product-number" type="number">
+        </li>
+
+    </ul>
+
+    <br>
+<div>
+    <span>Prix total : </span>
+    <span id="total-price">0 €</span>
+</div>
+    <br>
+    <div class="col-md-6 "><a class="command-button" href="/">COMMANDER</a>
+
+
+{% endblock %}

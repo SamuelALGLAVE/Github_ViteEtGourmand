@@ -29,3 +29,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+
+
+
+
+document.querySelectorAll('.product-number').forEach(input => {
+    input.value = 0;
+    input.min = 0;
+});
+
+const menuQuantity = document.getElementById('menu-quantity');
+const totalPrice = document.getElementById('total-price');
+
+menuQuantity.addEventListener('input', () => {
+    totalPrice.textContent = menuQuantity.value * 20 + ' €';
+});
+
