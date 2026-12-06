@@ -14,4 +14,11 @@ class LoginController extends AbstractController
         //return new Response('Hello World!');
         return $this->render( 'login/login.html.twig');
     }
+
+
+    #[Route('/signup',name:'login',schemes: [ 'https'])]
+    public function signup(): Response {
+        //return new Response('Hello World!');
+        return $this->render( 'login/signup.html.twig');
+    }
 }

@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer un compte{% endblock %}
+
+{% block body %}
+    <h1 class="h3 page-title ">Créer un compte</h1>
+    <form class="register-form">
+        {#  {% if error %}
+            <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+        {% endif %}
+        #}
+
+
+        <input class="nom input-signup" type="text" placeholder="Nom">
+        <input class="telephone input-signup" type="tel" placeholder="Téléphone">
+        <input class="email input-signup" type="email" placeholder="E-mail">
+        <label class="adresse ">Adresse</label>
+        <input class="num-voie input-signup" type="text" placeholder="Numéro et voie">
+        <input class="ville input-signup" type="text" placeholder="Ville">
+        <input class="cp input-signup" type="text" placeholder="Code postal">
+
+
+        {#
+        Uncomment this section and add a remember_me option below your firewall to activate remember me functionality.
+        See https://symfony.com/doc/current/security/remember_me.html
+
+        <div class="checkbox mb-3">
+            <input type="checkbox" name="_remember_me" id="_remember_me">
+            <label for="_remember_me">Remember me</label>
+        </div>
+        #}
+
+
+    </form>
+    <br>
+    <button class="btn btn-lg btn-primary" type="submit">
+        Valider
+    </button>
+{% endblock %}
