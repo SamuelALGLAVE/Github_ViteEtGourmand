@@ -1,0 +1,121 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon espace{% endblock %}
+
+{% block body %}
+    <h1 class="h1 page-title ">Mon espace</h1>
+    <br>
+    <h2 class="h2-page-title ">Mes commandes</h2>
+    <br>
+    <div class="command-div">
+        <div class="command-line">
+            <div class="command-element">
+                <h3 class="command-title">Menu d’Automne</h3>
+            </div>
+            <div class="command-element">
+                <p>Commandé le </p>
+                <p>dd/mm/aaaa</p>
+            </div>
+            <div class="command-element">
+                <p>Statut </p>
+                <p>En attente</p>
+            </div>
+            <div class="command-element">
+                <p>Entrées </p>
+                <div>
+                    <label>
+                        <input class="product-number" type="number">
+                    </label>
+                    <span>Beignets de légumes</span>
+                </div>
+                <div>
+                    <label>
+                        <input class="product-number" type="number">
+                    </label>
+                    <span>Mini salade césar</span>
+                </div>
+                <div>
+                    <label>
+                        <input class="product-number" type="number">
+                    </label>
+                    <span>Légumes crus rapés de saison</span>
+                </div>
+            </div>
+            <div class="command-element">
+                <p>Plats </p>
+                <div>
+                    <label>
+                        <input class="product-number" type="number">
+                    </label>
+                    <span>Poulet avec pommes de terre et haricots verts</span>
+                </div>
+                <div>
+                    <label>
+                        <input class="product-number" type="number">
+                    </label>
+                    <span>Poisson avec frites et légumes de saison</span>
+                </div>
+                <div>
+                    <label>
+                        <input class="product-number" type="number">
+                    </label>
+                    <span>Oeufs au plat avec choux de Bruxelles</span>
+                </div>
+            </div>
+            <div class="command-element">
+                <p>Desserts </p>
+                <div>
+                    <label>
+                        <input class="product-number" type="number">
+                    </label>
+                    <span>Moelleux au chocolat</span>
+                </div>
+                <div>
+                    <label>
+                        <input class="product-number" type="number">
+                    </label>
+                    <span>Coupe de fruit</span>
+                </div>
+
+            </div>
+        </div>
+        <div class="command-line">
+            <div class="command-element">
+                <div class="ellipse-box ellipse-waiting">
+                    En attente
+                </div>
+            </div>
+            <div class="command-element">
+                <span class="arrow"></span>
+            </div>
+            <div class="command-element">
+                <div class="ellipse-box ellipse-grey">
+                    Acceptée
+                </div>
+            </div>
+            <div class="command-element">
+                <span class="arrow"></span>
+            </div>
+            <div class="command-element">
+                <div class="ellipse-box ellipse-grey">
+                    Terminée
+                </div>
+            </div>
+            <div class="command-element">
+                <div class="review">
+                    <i class="bi bi-star-fill star-empty"></i>
+                    <i class="bi bi-star-fill star-empty"></i>
+                    <i class="bi bi-star-fill star-empty"></i>
+                    <i class="bi bi-star-fill star-empty"></i>
+                    <i class="bi bi-star-fill star-empty"></i>
+
+                    <span class="comment">Avis disponible à la fin de la commande  </span>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+{% endblock %}

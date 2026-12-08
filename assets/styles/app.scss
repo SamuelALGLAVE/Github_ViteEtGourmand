@@ -28,6 +28,13 @@
     color: $light-orange;
 }
 
+.h2-page-title {
+    text-align: left;
+    font-family: 'Wendy One', serif;
+    color: $light-orange;
+    margin-left: 20px;
+}
+
 
 .menu-title {
     text-align: center;
@@ -188,3 +195,114 @@ footer {
     top: auto !important;
     bottom: -35px !important;
 }
+
+
+.command-div {
+    background-color:$light;
+    opacity: 0.75;
+    margin-left: 20px;
+    margin-right: 20px;
+    mmin-width: 500px;
+    max-width: 1800px;
+}
+
+.command-title {
+    font-size: 16px;
+}
+
+.command-line {
+    display: flex;        /* Aligne les éléments côte à côte */
+    flex-wrap: wrap;      /* Autorise le retour à la ligne si la place manque */
+    gap: 16px;
+}
+
+.command-element {
+    flex: initial;
+    padding: 20px;
+
+}
+
+.ellipse-box {
+    width: 120px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+}
+
+.ellipse-waiting {
+    background-color: $ellipse-waiting;
+
+}
+
+
+.ellipse-grey {
+    background-color: $ellipse-grey;
+}
+
+
+.arrow {
+    /* --- PARAMÈTRES DE LA FLÈCHE --- */
+    --longueur: 100px;      /* Gère la longueur totale de la flèche */
+    --epaisseur: 3px;      /* Gère l'épaisseur du trait */
+    --taille-pointe: 30px; /* Gère la taille de la tête de flèche */
+    --couleur: #000000;    /* Gère la couleur */
+
+    /* --- CONSTRUCTION --- */
+    display: inline-block;
+    position: relative;
+    width: var(--longueur);
+    height: var(--epaisseur);
+    background-color: var(--couleur);
+    vertical-align: bottom;
+    transition: width 0.3s ease; /* Optionnel : pour animer la longueur au survol */
+}
+
+/* Pointe de la flèche */
+.arrow::after {
+    content: "";
+    position: absolute;
+    right: calc(var(--taille-pointe) * -0.25);
+    top: 50%;
+    width: var(--taille-pointe);
+    height: var(--taille-pointe);
+    border-top: var(--epaisseur) solid var(--couleur);
+    border-right: var(--epaisseur) solid var(--couleur);
+
+    /* Aligne parfaitement la pointe au bout du trait */
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.bi-star-fill {
+    align-items: start;
+}
+.star-empty {
+    color: $star-empty;
+}
+
+.star-full {
+    color: $star-full;
+}
+
+.stars {
+    width: 120px; /* à ajuster */
+}
+
+
+
+.review {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Bonus : allonger la flèche au survol d'un bouton ou d'un lien */
+a:hover .arrow,
+button:hover .arrow {
+    --longueur: 80px;
+}
+
+
