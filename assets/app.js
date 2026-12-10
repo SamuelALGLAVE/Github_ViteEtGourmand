@@ -11,6 +11,7 @@ import './styles/app.scss';
 import 'nouislider/dist/nouislider.min.css';
 
 import noUiSlider from 'nouislider';
+
 console.log('This log comes from assets/app.js - welcome to AssetMapper! 🎉');
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -31,9 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-
-
-
 document.querySelectorAll('.product-number').forEach(input => {
     input.value = 0;
     input.min = 0;
@@ -42,7 +40,76 @@ document.querySelectorAll('.product-number').forEach(input => {
 const menuQuantity = document.getElementById('menu-quantity');
 const totalPrice = document.getElementById('total-price');
 
-menuQuantity.addEventListener('input', () => {
-    totalPrice.textContent = menuQuantity.value * 20 + ' €';
+if (menuQuantity && totalPrice) {
+    menuQuantity.addEventListener('input', () => {
+        totalPrice.textContent = menuQuantity.value * 20 + ' €';
+    });
+}
+
+
+const deleteMenuElementButtons = document.querySelectorAll('.button-delete-menu-element');
+
+
+deleteMenuElementButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        button.closest('li').remove();
+    });
 });
+
+const addMenuElementButtons = document.querySelectorAll('.button-add-menu-element');
+
+
+addMenuElementButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        const entry = button.nextElementSibling.value;
+        const liste = button.nextElementSibling.nextElementSibling;
+        const nouvelElement = document.createElement("li");
+
+        nouvelElement.innerHTML = `
+            <span>${entry}</span>
+            <button type="button" class="button-update-menu-element">Modifier</button>
+            <button type="button" class="button-delete-menu-element">Supprimer</button>`;
+        liste.appendChild(nouvelElement);
+        const deleteButton = nouvelElement.querySelector('.button-delete-menu-element');
+
+        deleteButton.addEventListener('click', () => {
+            nouvelElement.remove();
+        });
+        const updateButton = nouvelElement.querySelector('.button-update-menu-element');
+
+        updateButton.addEventListener('click', () => {
+            const span = nouvelElement.querySelector('span');
+
+            const nouveauTexte = prompt(
+                'Modifier le nom :',
+                span.textContent
+            );
+
+            if (nouveauTexte) {
+                span.textContent = nouveauTexte;
+            }
+        });
+    });
+});
+
+const updateButtons = document.querySelectorAll('.button-update-menu-element');
+
+updateButtons.forEach(button => {
+    button.addEventListener('click', () => {
+
+        const li = button.closest('li');
+        const span = li.querySelector('span');
+
+        const nouveauTexte = prompt(
+            'Modifier le nom :',
+            span.textContent
+        );
+
+        if (nouveauTexte) {
+            span.textContent = nouveauTexte;
+        }
+    });
+});
+
+
 

@@ -1,0 +1,91 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gérer menus{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="../../assets/vendor/nouislider/dist/nouislider.min.css"/>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <!-- Icônes Bootstrap -->
+    <link rel="stylesheet" href="https://jsdelivr.net">
+{% endblock %}
+
+
+{% block body %}
+
+<h1 class="h3 page-title ">Commander menu</h1>
+<h2 class=" menu-title-command">Menu d'Automne omnivore</h2>
+
+
+<br>
+<h3>Entrées</h3>
+
+<button type ="button"  class="button-add-menu-element"> Ajouter entrée </button>
+<input type="text" id="entry" name="entry" placeholder="Entry" >
+<ul >
+    <li>
+        <div>
+            <span>Beignets de légumes</span>
+            <button type="button" class="button-update-menu-element">Modifier</button>
+            <button type ="button" id="delete" class="button-delete-menu-element"> Supprimer </button>
+        </div>
+    </li>
+    <li>
+        <span>Mini salade césar</span>
+        <button type="button" class="button-update-menu-element">Modifier</button>
+        <button type ="button" class="button-delete-menu-element"> Supprimer </button>
+    </li>
+    <li>
+        <span>Légumes crus rapés de saison</span>
+        <button type="button" class="button-update-menu-element">Modifier</button>
+        <button type ="button" class="button-delete-menu-element"> Supprimer </button>
+    </li>
+</ul>
+<h3>Plats</h3>
+<button type="button" class="button-add-menu-element">Ajouter plat</button>
+<input type="text" id="entry" name="entry" placeholder="Entry" >
+<ul>
+    <li>
+        <div>
+            <span>Poulet avec pommes de terre et haricots verts</span>
+            <button type="button" class="button-update-menu-element">Modifier</button>
+            <button type ="button" class="button-delete-menu-element"> Supprimer </button>
+        </div>
+    </li>
+    <li>
+        <span>Poisson avec frites et légumes de saison</span>
+        <button type="button" class="button-update-menu-element">Modifier</button>
+        <button type ="button" class="button-delete-menu-element"> Supprimer </button>
+
+    </li>
+    <li>
+        <span>Oeufs au plat avec choux de Bruxelles</span>
+        <button type="button" class="button-update-menu-element">Modifier</button>
+        <button type ="button" class="button-delete-menu-element"> Supprimer </button>
+    </li>
+</ul>
+<h3>Desserts</h3>
+<button type ="button" class="button-add-menu-element"> Ajouter Dessert </button>
+<input type="text" id="entry" name="entry" placeholder="Entry" >
+<ul>
+    <li>
+        <div>
+            <span>Moelleux au chocolat</span>
+            <button type="button" class="button-update-menu-element">Modifier</button>
+            <button type ="button" class="button-delete-menu-element"> Supprimer </button>
+        </div>
+    </li>
+    <li>
+        <span>Coupe de fruit</span>
+        <button type="button" class="button-update-menu-element">Modifier</button>
+        <button type ="button" class="button-delete-menu-element"> Supprimer </button>
+    </li>
+
+</ul>
+
+<br>
+
+<br>
+<div class="col-md-6 "><a class="suppress-button" href="/">Supprimer menu</a>
+
+
+    {% endblock %}

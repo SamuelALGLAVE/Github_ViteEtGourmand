@@ -1,0 +1,154 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des commandes{% endblock %}
+
+{% block body %}
+    <h1 class="h1 page-title">Espace employés - Gestion des commandes</h1>
+
+    <div class="row bg-light g-3 p-3 align-items-center" data-bs-theme="light">
+        <div class="col-auto">
+            <p class="mb-0">Filtres</p>
+        </div>
+
+        <div class="col-auto">
+            <label for="categorie-filtre">Statut </label>
+            <label for="statusFilter"></label><select id="priceFilter" class="form-select w-auto mb-3">
+                <option value="acccepted">Acceptée</option>
+                <option value="preparation">en préparation</option>
+                <option value="delivery">en cours de livraison</option>
+                <option value="delivered">Livré</option>
+                <option value="waiting material">En attente du retour de matériel</option>
+            </select>
+        </div>
+
+
+        <div class="col-auto">
+            <label for="categorie-filtre">Client</label>
+            <select id="clientFilter" class="form-select w-auto mb-3">
+                <option value="Samuel ALGLAVE">Samuel ALGLAVE</option>
+                <option value="Théo CATHERINE">Théo CATHERINE</option>
+                <option value="Olivier VALERY">Olivier VALERY</option>
+                <option value="Delphine LAUNAY">Delphine LAUNAY</option>
+            </select>
+        </div>
+
+
+    </div>
+
+    <br>
+    <h2 class="h2-page-title ">Commandes</h2>
+    <br>
+    <div class="command-div">
+        <div class="command-line">
+            <div class="command-element">
+                <h3 class="command-title">Menu d’Automne</h3>
+                <h4 class="command-topic">Client </h4>
+                <p>Samuel ALGLAVE</p>
+                <p>Numéro : 06 01 02 03 04</p>
+                <p>E-mail : samuel.alglave@fausseadresse.fr</p>
+            </div>
+
+            <div class="command-element">
+                <h4 class="command-topic">Commandé le </h4>
+                <p>dd/mm/aaaa</p>
+            </div>
+            <div class="command-element">
+                <h4 class="command-topic">Statut </h4>
+                <div class="col-auto">
+                    <label for="statusFilter"></label><select id="priceFilter" class="form-select w-auto mb-3">
+                        <option value="acccepted">Acceptée</option>
+                        <option value="preparation">en préparation</option>
+                        <option value="delivery">en cours de livraison</option>
+                        <option value="delivered">Livré</option>
+                        <option value="waiting material">En attente du retour de matériel</option>
+                    </select>
+                </div>
+            </div>
+            <div class="command-element">
+                <h4 class="command-topic">Entrées </h4>
+                <div>
+                    <label>
+                        <input class="product-number" type="number">
+                    </label>
+                    <span>Beignets de légumes</span>
+                </div>
+                <div>
+                    <label>
+                        <input class="product-number" type="number">
+                    </label>
+                    <span>Mini salade césar</span>
+                </div>
+                <div>
+                    <label>
+                        <input class="product-number" type="number">
+                    </label>
+                    <span>Légumes crus rapés de saison</span>
+                </div>
+            </div>
+            <div class="command-element">
+                <h4 class="command-topic">Plats </h4>
+                <div>
+                    <label>
+                        <input class="product-number" type="number">
+                    </label>
+                    <span>Poulet avec pommes de terre et haricots verts</span>
+                </div>
+                <div>
+                    <label>
+                        <input class="product-number" type="number">
+                    </label>
+                    <span>Poisson avec frites et légumes de saison</span>
+                </div>
+                <div>
+                    <label>
+                        <input class="product-number" type="number">
+                    </label>
+                    <span>Oeufs au plat avec choux de Bruxelles</span>
+                </div>
+            </div>
+            <div class="command-element">
+                <h4 class="command-topic">Desserts </h4>
+                <div>
+                    <label>
+                        <input class="product-number" type="number">
+                    </label>
+                    <span>Moelleux au chocolat</span>
+                </div>
+                <div>
+                    <label>
+                        <input class="product-number" type="number">
+                    </label>
+                    <span>Coupe de fruit</span>
+                </div>
+
+            </div>
+        </div>
+        <div class="command-line">
+            <div class="command-element">
+                <div class="review">
+                    <i class="bi bi-star-fill star-full"></i>
+                    <i class="bi bi-star-fill star-full"></i>
+                    <i class="bi bi-star-fill star-full"></i>
+                    <i class="bi bi-star-fill star-full"></i>
+                    <i class="bi bi-star-fill star-full"></i>
+
+                    <span class="comment">Trop trop bon !  </span>
+
+                </div>
+            </div>
+            <div class="command-element">
+                <div class="col-md-6 "><a class="command-button" href="/">Valider le commentaire</a>
+                </div>
+
+            </div>
+            <div class="command-element">
+                <div class="col-md-6 "><a class="cancel-button" href="/">Annuler la commande</a>
+                </div>
+
+            </div>
+        </div>
+
+
+    </div>
+
+{% endblock %}

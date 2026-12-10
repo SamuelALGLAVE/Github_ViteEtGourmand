@@ -36,6 +36,8 @@
 }
 
 
+
+
 .menu-title {
     text-align: center;
     font-family: 'Wendy One', serif;
@@ -60,6 +62,13 @@
     color: $light-orange;
     font-size: 1.5rem;
 
+}
+
+.cancel-button {
+    text-align: left;
+    font-family: 'Wendy One', serif;
+    color: $cancel-color;
+    font-size: 1.5rem;
 }
 
 
@@ -136,6 +145,8 @@
     margin: 0 auto;
 }
 
+
+
 .input {
     max-width: 300px;
 
@@ -203,11 +214,15 @@ footer {
     margin-left: 20px;
     margin-right: 20px;
     mmin-width: 500px;
-    max-width: 1800px;
+    max-width: 2000px;
 }
 
 .command-title {
-    font-size: 16px;
+    font-size: 23px;
+}
+
+.command-topic {
+    font-size: 20px;
 }
 
 .command-line {
@@ -291,7 +306,9 @@ footer {
     width: 120px; /* à ajuster */
 }
 
-
+.comment {
+    font-style: italic;
+}
 
 .review {
     display: inline-flex;

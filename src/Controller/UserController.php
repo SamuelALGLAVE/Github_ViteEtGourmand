@@ -13,4 +13,19 @@ class UserController extends AbstractController
         //return new Response('Hello World!');
         return $this->render( 'users/user.html.twig');
     }
+
+
+    #[Route('/command-management',name:'command-management',schemes: [ 'https'])]
+    public function commandManagement (): Response {
+        //return new Response('Hello World!');
+        return $this->render( 'users/employee-commands.html.twig');
+    }
+
+    #[Route('/menu-management',name:'menu-management',schemes: [ 'https'])]
+    public function menuManagement (): Response {
+        //return new Response('Hello World!');
+        return $this->render( 'users/employee-menus.html.twig');
+    }
+
+
 }
