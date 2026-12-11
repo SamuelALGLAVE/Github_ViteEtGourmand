@@ -16,6 +16,15 @@ return [
         'path' => './assets/app.js',
         'entrypoint' => true,
     ],
+    'password' => [
+        'path' => './assets/password.js',
+    ],
+    'employee' => [
+        'path' => './assets/employee.js',
+    ],
+    'finance' => [
+        'path' => './assets/finance.js',
+    ],
     '@hotwired/stimulus' => [
         'version' => '3.2.2',
     ],
@@ -41,5 +50,11 @@ return [
     'nouislider/dist/nouislider.min.css' => [
         'version' => '15.8.1',
         'type' => 'css',
+    ],
+    'chart.js' => [
+        'version' => '4.6.3',
+    ],
+    '@kurkle/color' => [
+        'version' => '0.6.6',
     ],
 ];

@@ -1,0 +1,113 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion employés{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+
+    <script type="module">
+        import 'password';
+        import 'employee';
+
+    </script>
+{% endblock %}
+
+{% block body %}
+    <form method="post" class="employee-form">
+        {#  {% if error %}
+            <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+        {% endif %}
+        #}
+
+
+        <h1 class="h3 page-title ">Gestion employés</h1>
+
+        <br>
+        <h2 class="h2-page-title ">Création employé</h2>
+        <label for="username" class="d-block text-left">E-mail</label>
+        <input
+            type="email"
+            name="_username"
+            id="username"
+            class="form-control employee-creation-input"
+            required
+        >
+
+        <div id="email-error" class="text-danger"></div>
+        {#<input type="email" value="{{ last_username }}" name="_username" id="username" class="form-control" autocomplete="email" required autofocus>#}
+
+        <label for="password" class="d-block text-left">Mot de passe</label>
+        <input type="password" name="_password" id="password" class="form-control employee-creation-input" autocomplete="current-password" required>
+        <label for="password" class="d-block text-left">Confirmation mot de passe</label>
+        <input type="password" id="confirm-password" class="form-control employee-creation-input" required>
+
+        <div id="password-error" class="text-danger"></div>
+        {#<input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">#}
+
+        {#
+        Uncomment this section and add a remember_me option below your firewall to activate remember me functionality.
+        See https://symfony.com/doc/current/security/remember_me.html
+
+        <div class="checkbox mb-3">
+            <input type="checkbox" name="_remember_me" id="_remember_me">
+            <label for="_remember_me">Remember me</label>
+        </div>
+        #}
+        <br>
+        <button class="btn btn-lg btn-primary" type="submit">
+            Créer employé
+        </button>
+    </form>
+
+    <br>
+    <h2 class="h2-page-title ">Liste employés</h2>
+    <table class="table-alterne">
+        <thead>
+        <tr>
+            <th>E-mail</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Statut</th>
+            <th>Activation/Désactivation</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>samuel.alglave@yahoo.fr</td>
+            <td>ALGLAVE</td>
+            <td>Samuel</td>
+            <td class="employee-status">Actif </td>
+            <td><button type="button" class="button-update-employee" >Désactiver</button>
+                <button type="button" class="button-activate-employee" hidden>Activer</button>
+            </td>
+        </tr>
+        <tr>
+            <td>theo.catherine@fausseadresse.fr</td>
+            <td>CATHERINE</td>
+            <td>Théo</td>
+            <td class="employee-status">Actif</td>
+            <td><button type="button" class="button-update-employee" >Désactiver</button>
+                <button type="button" class="button-activate-employee" hidden>Activer</button>
+            </td>
+        </tr>
+        <tr>
+            <td>olivier.varely@fausseadresse.fr</td>
+            <td>VARELY</td>
+            <td>Olivier</td>
+            <td class="employee-status">Actif</td>
+            <td><button type="button" class="button-update-employee" >Désactiver</button>
+                <button type="button" class="button-activate-employee" hidden>Activer</button>
+            </td>
+        </tr>
+        <tr>
+            <td>delphine.launay@fausseadresse.fr</td>
+            <td>LAUNAY</td>
+            <td>Delphine</td>
+            <td class="employee-status">Actif</td>
+            <td><button type="button" class="button-update-employee" >Désactiver</button>
+                <button type="button" class="button-activate-employee" hidden>Activer</button>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+{% endblock %}

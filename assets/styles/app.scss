@@ -213,7 +213,7 @@ footer {
     opacity: 0.75;
     margin-left: 20px;
     margin-right: 20px;
-    mmin-width: 500px;
+    min-width: 500px;
     max-width: 2000px;
 }
 
@@ -323,3 +323,52 @@ button:hover .arrow {
 }
 
 
+.employee-creation-input {
+    width: 250px !important;
+}
+
+.employee-form {
+    margin-left: 20px;
+    justify-content: flex-start;
+}
+
+.table-alterne {
+    width: 50%;
+    border-collapse: collapse; /* Fusionne les bordures des cellules */
+}
+
+.table-alterne th,
+.table-alterne td {
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    text-align: left;
+    width: 250px;
+}
+
+.table-alterne thead th {
+    background-color: #2c3e50;
+    color: #ffffff;
+}
+
+/* Lignes paires (2e, 4e, 6e...) */
+.table-alterne tbody tr:nth-child(even) {
+    background-color: #f4f7fb;
+}
+
+/* Lignes impaires (1re, 3e, 5e...) */
+.table-alterne tbody tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+/* Effet au survol (optionnel) */
+.table-alterne tbody tr:hover {
+    background-color: #e2ecf8;
+}
+.financial-chart-container {
+    width: 500px;
+    height: 300px;
+}
+
+#financialChart {
+    width: 100% !important;
+}
