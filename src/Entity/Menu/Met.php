@@ -2,7 +2,6 @@
 
 namespace App\Entity\Menu;
 
-use App\Entity\Menu\Menu;
 use App\Enum\TypeMet;
 use App\Repository\MetRepository;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -17,7 +16,7 @@ class Met
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 50)]
+    #[ORM\Column(length: 100)]
     private ?string $nom = null;
 
     #[ORM\Column(type: 'string', enumType: TypeMet::class)]
@@ -29,12 +28,19 @@ class Met
     /**
      * @var Collection<int, Menu>
      */
-    #[ORM\ManyToMany(targetEntity: Menu::class, inversedBy: 'mets')]
+     #[ORM\ManyToMany(targetEntity: Menu::class, inversedBy: 'mets')]
     private Collection $menus;
+
+    /**
+     * @var Collection<int, Allergene>
+     */
+    #[ORM\ManyToMany(targetEntity: Allergene::class)]
+    private Collection $allergenes;
 
     public function __construct()
     {
         $this->menus = new ArrayCollection();
+        $this->allergenes = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -98,6 +104,27 @@ class Met
     public function removeMenu(Menu $menu): static
     {
         $this->menus->removeElement($menu);
+
+        return $this;
+    }
+
+    public function getAllergenes(): Collection
+    {
+        return $this->allergenes;
+    }
+
+    public function addAllergene(Allergene $allergene): static
+    {
+        if (!$this->allergenes->contains($allergene)) {
+            $this->allergenes->add($allergene);
+        }
+
+        return $this;
+    }
+
+    public function removeAllergene(Allergene $allergene): static
+    {
+        $this->allergenes->removeElement($allergene);
 
         return $this;
     }

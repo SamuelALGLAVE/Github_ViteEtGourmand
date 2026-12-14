@@ -16,6 +16,20 @@ class MenuRepository extends ServiceEntityRepository
         parent::__construct($registry, Menu::class);
     }
 
+
+    public function findByFilters(?int $price): array
+    {
+        $qb = $this->createQueryBuilder('m');
+
+        if ($price !== null) {
+            $qb->andWhere('m.prixParPersonne <= :price')
+                ->setParameter('price', $price);
+        }
+
+
+
+        return $qb->getQuery()->getResult();
+    }
 //    /**
 //     * @return Menu[] Returns an array of Menu objects
 //     */
