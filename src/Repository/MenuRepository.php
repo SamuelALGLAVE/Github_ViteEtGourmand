@@ -28,7 +28,9 @@ class MenuRepository extends ServiceEntityRepository
 
 
 
-        return $qb->getQuery()->getResult();
+        return $qb->orderBy('m.prixParPersonne', 'ASC')
+            ->getQuery()
+            ->getResult();
     }
 //    /**
 //     * @return Menu[] Returns an array of Menu objects

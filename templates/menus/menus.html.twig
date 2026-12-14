@@ -9,144 +9,18 @@
 
 
 {% block body %}
-<h1 class="h3 page-title ">Menus</h1>
+    <h1 class="h3 page-title ">Menus</h1>
 
-<div class="row bg-light" data-bs-theme="light">
-    <div class="col-6 col-lg-1 d-flex align-items-center">
-        <p>Filtres</p>
-    </div>
-
-    <div class="col-6 col-lg-1">
-
-        <label for="priceFilter">Prix maximum </label><select id="priceFilter" data-model="priceId"
-                                                              class="form-select w-auto mb-3">
-            <option value="noMaxPrice">Indifférent</option>
-            <option value=15>15</option>
-            <option value=25>25</option>
-            <option value=50>50</option>
-            <option value=75>75</option>
-            <option value=100>100</option>
-
-        </select>
-    </div>
-
-    <div class="col-6 col-lg-3">
-        <label for="customRange" class="form-label">
-            Fourchette de prix :
-        </label>
-        <div id="slider"></div>
-    </div>
-
-
-    <div class="col-6 col-lg-1">
-        <label for="categorie-filtre">Thème</label>
-        <select id="priceFilter" class="form-select w-auto mb-3">
-            <option value="noThemeSelected">Indifférent</option>
-            <option value="Normal">Normal</option>
-            <option value="Noël">Noël</option>
-            <option value="Automne">Automne</option>
-        </select>
-    </div>
-
-
-    <div class="col-6 col-lg-1">
-        <label for="categorie-filtre">Régime</label>
-        <select id="priceFilter" class="form-select w-auto mb-3">
-            <option value="noDietSelected">Indifférent</option>
-            <option value="Omnivore">Omnivore</option>
-            <option value="Végétarien">Végétarien</option>
-            <option value="Végan">Végan</option>
-        </select>
-    </div>
-
-
-    <div class="col-6 col-lg-1">
-        <label for="categorie-filtre">Nombre de personnes minimal</label>
-        <select id="priceFilter" class="form-select w-auto mb-3">
-            <option value="nomaxGuestSelected">Indifférent</option>
-            <option value="Omnivore">2</option>
-            <option value="Végétarien">4</option>
-        </select>
-    </div>
-
-
-</div>
-
-<br>
-<div class="row g-3 px-4">
-    {% for menu in menus %}
-        <div class="col-12 col-md-6 col-lg-4 d-flex" data-bs-theme="light">
-            <div class="menu-div bg-light p-3 w-100">
-                <h2 class=" menu-title">{{ menu.titre }}</h2>
-                <div class="row">
-                    {% for met in menu.mets %}
-
-                        {% if met.nomPhoto   is not empty %}
-
-                            <div class="col-4">
-                                <img class="menu-image" src="{{ asset('images/menus/' ~ met.nomPhoto) }}"
-                                     alt="{{ met.nom }}">
-                            </div>
-                        {% endif %}
-
-
-                    {% endfor %}
-
-
-                </div>
-                <br>
-                <p>Description : {{ menu.description }}</p>
-                <br>
-                <p>Thème : {{ menu.themes|map(theme => theme.nom)|join(',') }}</p>
-                <br>
-                <p>Entrées
-                    : {% set entrees = menu.mets|filter(item => item.type is not null and item.type.value == 'entree') %}
-                    {% if entrees is not empty %}
-                        {{ entrees|map(item => item.nom)|join(', ') }}
-                    {% endif %}
-                    <br>
-                    Plats
-                    : {% set plats = menu.mets|filter(item => item.type is not null and item.type.value == 'plat') %}
-                    {% if plats is not empty %}
-                        {{ plats|map(item => item.nom)|join(', ') }}
-                    {% endif %}<br>
-                    Desserts
-                    : {% set desserts = menu.mets|filter(item => item.type is not null and item.type.value == 'dessert') %}
-                    {% if desserts is not empty %}
-                        {{ desserts|map(item => item.nom)|join(', ') }}
-                    {% endif %}</p>
-                <br>
-                <p>Nombre de personnes minimal : {{ menu.nombrePersonneMinimum }}</p>
-                <br>
-                <p>
-                    Prix par personnel : {{ menu.prixParPersonne }}</p>
-                <br>
-                <p>Régime : {{ menu.regimes|map(theme => theme.libelle)|join(',') }}</p>
-                <br>
-                <p>Allergènes : aucun</p>
-                <br>
-                <p>Condition : A commander au plus tard la veille à 19h.</p>
-                <br>
-                <p>Stock : 5</p>
-                <div class="container">
-                    <div class="row">
-
-                        <div class="col-md-6 "><a class="command-button" href="/">COMMANDER</a>
-                        </div>
-                        <div class="col-md-6">
-                            <details>
-                                <summary>Masquer les détails</summary>
-                            </details>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-    {% endfor %}
 
 
     <br>
 
 
-    {% endblock %}
+    <twig:menuSearch price="{{ price ?? '' }}" />
+
+
+
+    <br>
+
+
+{% endblock %}
