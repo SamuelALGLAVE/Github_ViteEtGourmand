@@ -25,6 +25,10 @@ return [
     'finance' => [
         'path' => './assets/finance.js',
     ],
+    'orderMenu' => [
+        'path' => './assets/orderMenu.js',
+        'entrypoint' => true,
+    ],
     '@hotwired/stimulus' => [
         'version' => '3.2.2',
     ],
