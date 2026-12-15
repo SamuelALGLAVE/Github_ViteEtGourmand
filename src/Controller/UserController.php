@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Menu\Menu;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -25,6 +26,12 @@ class UserController extends AbstractController
     public function menuManagement (): Response {
         //return new Response('Hello World!');
         return $this->render( 'users/employee-menus.html.twig');
+    }
+
+    #[Route('/menu-management/{id}',name:'menu-management-Id',schemes: [ 'https'])]
+    public function menuManagementId (Menu $menu): Response {
+        //return new Response('Hello World!');
+        return $this->render( 'users/employee-menusId.html.twig', ['menu' => $menu,]);
     }
 
     #[Route('/employee-management',name:'employee-management',schemes: [ 'https'])]
