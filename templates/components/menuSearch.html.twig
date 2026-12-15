@@ -22,45 +22,50 @@
             <label for="customRange" class="form-label">
                 Fourchette de prix :
             </label>
-            <div id="slider"></div>
+            <div id="slider"
+                 data-min="{{ this.minPrice ?? 0 }}"
+                 data-max="{{ this.maxPrice ?? 100 }}">
+            </div>
+            <input type="hidden" data-model="minPrice" id="minPriceInput" value="{{ this.minPrice }}">
+            <input type="hidden" data-model="maxPrice" id="maxPriceInput" value="{{ this.maxPrice }}">
         </div>
 
 
         <div class="col-6 col-lg-1">
             <label for="themeFilter">Thème</label>
-            <select id="themeFilter" class="form-select w-auto mb-3">
-                <option value="noThemeSelected">Indifférent</option>
-                <option value="Normal">Normal</option>
-                <option value="Noël">Noël</option>
-                <option value="Automne">Automne</option>
+            <select id="themeFilter" data-model="theme" class="form-select w-auto mb-3">
+                <option value="noThemeSelected" {{ this.theme in [null, '', 'noThemeSelected'] ? 'selected' : '' }}>Indifférent</option>
+                <option value="Normal" {{ this.theme == 'Normal' ? 'selected' : '' }}>Normal</option>
+                <option value="Noël"{{ this.theme == 'Noël' ? 'selected' : '' }}>Noël</option>
+                <option value="Automne" {{ this.theme == 'Automne' ? 'selected' : '' }}>Automne</option>
             </select>
         </div>
 
 
         <div class="col-6 col-lg-1">
             <label for="dietFilter">Régime</label>
-            <select id="dietFilter" class="form-select w-auto mb-3">
-                <option value="noDietSelected">Indifférent</option>
-                <option value="Omnivore">Omnivore</option>
-                <option value="Végétarien">Végétarien</option>
-                <option value="Végan">Végan</option>
+            <select id="dietFilter"  data-model="regime" class="form-select w-auto mb-3">
+                <option value="noDietSelected" {{ this.regime in [null, '', 'noDietSelected'] ? 'selected' : '' }}>Indifférent</option>
+                <option value="Omnivore" {{ this.regime == 'Omnivore' ? 'selected' : '' }}>Omnivore</option>
+                <option value="Végétarien" {{ this.regime == 'Végétarien' ? 'selected' : '' }}>Végétarien</option>
+                <option value="Végan" {{ this.regime == 'Végan' ? 'selected' : '' }}>Végan</option>
             </select>
         </div>
 
 
         <div class="col-6 col-lg-1">
             <label for="guestFilter">Nombre de personnes minimal</label>
-            <select id="guestFilter" class="form-select w-auto mb-3">
-                <option value="noMaxGuestSelected">Indifférent</option>
-                <option value="2">2</option>
-                <option value="4">4</option>
+            <select id="guestFilter" data-model="guest" class="form-select w-auto mb-3">
+                <option value="noGuestSelected" {{ this.guest in [null, '', 'noGuestSelected'] ? 'selected' : '' }}>Indifférent</option>
+                <option value="2" {{ this.regime == '2' ? 'selected' : '' }}>2</option>
+                <option value="4"{{ this.regime == '4' ? 'selected' : '' }}>4</option>
             </select>
         </div>
 
 
     </div>
 
-
+    <br>
     <div class="row g-3 px-4">
         {% for menu in this.menus %}
             <div class="col-12 col-md-6 col-lg-4 d-flex" data-bs-theme="light">

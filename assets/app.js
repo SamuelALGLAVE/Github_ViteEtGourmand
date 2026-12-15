@@ -16,6 +16,8 @@ console.log('This log comes from assets/app.js - welcome to AssetMapper! 🎉');
 
 document.addEventListener('DOMContentLoaded', () => {
     const slider = document.getElementById('slider');
+    const minInput = document.getElementById('minPriceInput');
+    const maxInput = document.getElementById('maxPriceInput');
 
     if (slider) {
         noUiSlider.create(slider, {
@@ -29,6 +31,18 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+    slider.noUiSlider.on('set', (values) => {
+        const minVal = String(Math.round(Number(values[0])));
+        const maxVal = String(Math.round(Number(values[1])));
+
+        if (minInput && maxInput) {
+            minInput.value = minVal;
+            maxInput.value = maxVal;
+
+            minInput.dispatchEvent(new Event('change', { bubbles: true }));
+            maxInput.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+    });
 });
 
 
