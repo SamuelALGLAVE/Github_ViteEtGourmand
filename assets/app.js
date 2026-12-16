@@ -111,4 +111,24 @@ updateButtons.forEach(button => {
     });
 });
 
+const updateButtonsTitle = document.querySelectorAll('.button-update-menu-title');
+
+updateButtonsTitle.forEach(button => {
+    button.addEventListener('click', () => {
+
+        const h2 = button.previousElementSibling;
+        const nouveauTexte = prompt(
+            'Modifier le nom :',
+            h2.textContent.trim()
+        );
+
+        if (nouveauTexte && nouveauTexte.trim() !== '') {
+
+            document.getElementById('new-menu-title').value = nouveauTexte;
+
+            document.getElementById('form-update-menu').requestSubmit();
+        }
+    });
+});
+
 

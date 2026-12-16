@@ -13,8 +13,26 @@
 {% block body %}
 
 <h1 class="h3 page-title ">Commander menu</h1>
-<h2 class=" menu-title-command">{{ menu.titre }}</h2>
+<div>
+    <h2 class="menu-title-command">{{ menu.titre }}</h2>
 
+    <button type="button" class="button-update-menu-title">
+        Modifier
+    </button>
+
+
+</div>
+<form action="{{ path('menu-management-Id', {'id': menu.id}) }}"
+      method="POST"
+      id="form-update-menu" data-turbo="false">
+    {# data-turbo="false" permet deconserver les fonctionnalités dynamiques de lapage #}
+    <input type="hidden" name="titre" id="new-menu-title">
+
+
+
+    <input type="hidden" name="met_id" id="update-met-id">
+    <input type="hidden" name="nom" id="update-met-nom">
+</form>
 
 <br>
 <h3>Entrées</h3>
@@ -27,9 +45,9 @@
 
         <li>
             <div>
-                <span>{{ entree.nom }}</span>
-                <button type="button" class="button-update-menu-element">Modifier</button>
-                <button type="button" id="delete" class="button-delete-menu-element"> Supprimer</button>
+                <span class="met-nom">{{ entree.nom }}</span>
+                <button type="button" class="button-update-menu-element" data-met-id="{{ entree.id }}">Modifier</button>
+                <button type="button" id="delete" class="button-delete-menu-element" > Supprimer</button>
             </div>
         </li>
     {% endfor %}

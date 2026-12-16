@@ -3,7 +3,9 @@
 namespace App\Controller;
 
 use App\Entity\Menu\Menu;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -29,8 +31,24 @@ class UserController extends AbstractController
     }
 
     #[Route('/menu-management/{id}',name:'menu-management-Id',schemes: [ 'https'])]
-    public function menuManagementId (Menu $menu): Response {
-        //return new Response('Hello World!');
+    public function menuManagementId ( Menu $menu,
+                                       Request $request,
+                                       EntityManagerInterface $entityManager
+    ): Response {
+
+        if ($request->isMethod('POST')) {
+
+            $titre = $request->request->get('titre');
+
+            if (is_string($titre) && trim($titre) !== '') {
+                $menu->setTitre(trim($titre));
+
+                $entityManager->flush();
+                return $this->redirectToRoute('menu-management-Id', [
+                    'id' => $menu->getId(),
+                ]);
+            }
+        }
         return $this->render( 'users/employee-menusId.html.twig', ['menu' => $menu,]);
     }
 
