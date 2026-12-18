@@ -92,23 +92,53 @@ addMenuElementButtons.forEach(button => {
     });
 });
 
-const updateButtons = document.querySelectorAll('.button-update-menu-element');
-
-updateButtons.forEach(button => {
-    button.addEventListener('click', () => {
-
-        const li = button.closest('li');
-        const span = li.querySelector('span');
-
-        const nouveauTexte = prompt(
-            'Modifier le nom :',
-            span.textContent
-        );
-
-        if (nouveauTexte) {
-            span.textContent = nouveauTexte;
+document.addEventListener('click', async (event) => {
+    const updateBtn = event.target.closest('.button-update-menu-element');
+    if (updateBtn) {
+        const metId = updateBtn.dataset.metId;
+        if (!metId) {
+            console.error('data-met-id manquant sur ce bouton :', updateBtn);
+            alert('ID du met introuvable.');
+            return;
         }
-    });
+
+        const container = updateBtn.closest('li') || updateBtn.closest('div');
+        const span = container?.querySelector('.met-nom') || container?.querySelector('span');
+        if (!span) return;
+
+        const nouveauTexte = prompt('Modifier le nom :', span.textContent.trim());
+        if (!nouveauTexte || nouveauTexte.trim() === '') return;
+
+        const nomPropre = nouveauTexte.trim();
+        const ancienNom = span.textContent;
+        span.textContent = nomPropre;
+
+        const form = document.getElementById('form-update-met');
+        const formData = new FormData(form);
+        formData.set('met_id', metId);
+        formData.set('nom', nomPropre);
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            });
+
+            if (!response.ok) {
+                const errText = await response.text();
+                console.error('Erreur HTTP updateMet:', response.status, errText);
+                span.textContent = ancienNom;
+                alert(`Erreur ${response.status} lors de la modification en base.`);
+            }
+        } catch (error) {
+            console.error('Erreur fetch updateMet:', error);
+            span.textContent = ancienNom;
+            alert('Erreur réseau lors de la modification.');
+        }
+    }
 });
 
 const updateButtonsTitle = document.querySelectorAll('.button-update-menu-title');

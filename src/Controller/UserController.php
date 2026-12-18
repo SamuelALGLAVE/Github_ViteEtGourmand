@@ -52,6 +52,35 @@ class UserController extends AbstractController
         return $this->render( 'users/employee-menusId.html.twig', ['menu' => $menu,]);
     }
 
+    #[Route('/menu-management/{id}/met/update', name: 'menu-management-met-update', methods: ['POST'], schemes: ['https'])]
+    public function updateMet(
+        Menu $menu,
+        Request $request,
+        EntityManagerInterface $entityManager
+    ): Response {
+        $metId = $request->request->get('met_id');
+        $nom = $request->request->get('nom');
+
+        if (!is_string($nom) || trim($nom) === '') {
+            return $this->json(['error' => 'Nom invalide'], Response::HTTP_BAD_REQUEST);
+        }
+
+        $met = $entityManager->getRepository(\App\Entity\Menu\Met::class)->find($metId);
+
+        if (!$met || !$met->getMenus()->contains($menu)) {
+            return $this->json(['error' => 'Met introuvable'], Response::HTTP_NOT_FOUND);
+        }
+
+        $met->setNom(trim($nom));
+        $entityManager->flush();
+
+        return $this->json([
+            'status' => 'ok',
+            'id' => $met->getId(),
+            'nom' => $met->getNom(),
+        ]);
+    }
+
     #[Route('/employee-management',name:'employee-management',schemes: [ 'https'])]
     public function employeeManagement (): Response {
         //return new Response('Hello World!');
