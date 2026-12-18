@@ -35,26 +35,30 @@ class UserController extends AbstractController
     }
 
     #[Route('/menu-management/{id}', name: 'menu-management-Id', schemes: ['https'])]
-    public function menuManagementId(Menu                   $menu,
-                                     Request                $request,
-                                     EntityManagerInterface $entityManager
-    ): Response
-    {
-
+    public function menuManagementId(
+        Menu                   $menu,
+        Request                $request,
+        EntityManagerInterface $entityManager
+    ): Response {
         if ($request->isMethod('POST')) {
-
             $titre = $request->request->get('titre');
 
             if (is_string($titre) && trim($titre) !== '') {
                 $menu->setTitre(trim($titre));
-
                 $entityManager->flush();
+
                 return $this->redirectToRoute('menu-management-Id', [
                     'id' => $menu->getId(),
                 ]);
             }
         }
-        return $this->render('users/employee-menusId.html.twig', ['menu' => $menu,]);
+
+        $tousLesMets = $entityManager->getRepository(Met::class)->findAll();
+
+        return $this->render('users/employee-menusId.html.twig', [
+            'menu' => $menu,
+            'tous_les_mets' => $tousLesMets,
+        ]);
     }
 
     #[Route('/menu-management/{id}/met/update', name: 'menu-management-met-update', methods: ['POST'], schemes: ['https'])]
@@ -97,9 +101,27 @@ class UserController extends AbstractController
 
         $nom = $request->request->get('nom');
         $type = $request->request->get('type');
+        $nomTrimmed = is_string($nom) ? trim($nom) : '';
+        $enumType = is_string($type) && $type !== '' ? TypeMet::tryFrom($type) : null;
 
-        if (!is_string($nom) || trim($nom) === '') {
-            return $this->json(['error' => 'Nom invalide'], Response::HTTP_BAD_REQUEST);
+        if ($nomTrimmed === '' || $enumType === null) {
+            return $this->json([
+                'error' => 'Nom ou type invalide.',
+            ], Response::HTTP_BAD_REQUEST);
+        }
+
+        $existingMet = $entityManager->getRepository(Met::class)->findOneBy([
+            'nom' => $nomTrimmed,
+            'type' => $enumType,
+        ]);
+
+        if ($existingMet !== null) {
+            return $this->json([
+                'error' => sprintf('Un met "%s" existe déjà dans cette catégorie.', $nomTrimmed),
+                'met_id' => $existingMet->getId(),
+                'nom' => $existingMet->getNom(),
+                'type' => $enumType->value,
+            ], Response::HTTP_CONFLICT);
         }
 
         $met = new Met();
@@ -167,7 +189,6 @@ class UserController extends AbstractController
 
     #[Route('/menu-management/{id}/met/delete', name: 'menu-management-met-delete', methods: ['POST'], schemes: ['https'])]
     public function deleteMet(
-        Menu                   $menu,
         Request                $request,
         EntityManagerInterface $entityManager
     ): Response {
@@ -188,6 +209,70 @@ class UserController extends AbstractController
         return $this->json([
             'status' => 'ok',
             'deleted_id' => $metId,
+        ]);
+    }
+
+    #[Route('/menu-management/{id}/met/attach', name: 'menu-management-met-attach', methods: ['POST'], schemes: ['https'])]
+    public function attachMet(
+        Menu                   $menu,
+        Request                $request,
+        EntityManagerInterface $entityManager
+    ): Response {
+
+        $metId = $request->request->get('met_id');
+
+        if (!$metId) {
+            return $this->json(['error' => 'met_id manquant'], Response::HTTP_BAD_REQUEST);
+        }
+
+        $met = $entityManager->getRepository(Met::class)->find($metId);
+        if ($menu->getMets()->contains($met)) {
+            return $this->json([
+                'status' => 'already_exists',
+                'message' => 'Ce met est déjà dans ce menu.',
+                'met_id' => $met->getId(),
+                'nom' => $met->getNom(),
+            ], Response::HTTP_CONFLICT);
+        }
+        if (!$met) {
+            return $this->json(['error' => 'Met introuvable'], Response::HTTP_NOT_FOUND);
+        }
+
+        if (!$menu->getMets()->contains($met)) {
+            $menu->addMet($met);
+            $entityManager->flush();
+        }
+
+        return $this->json([
+            'status' => 'ok',
+            'menu_id' => $menu->getId(),
+            'met_id' => $met->getId(),
+            'nom' => $met->getNom(),
+        ]);
+    }
+
+    #[Route('/menu-management/{id}/description', name: 'menu-management-description-update', methods: ['POST'], schemes: ['https'])]
+    public function updateDescription(
+        Menu                   $menu,
+        Request                $request,
+        EntityManagerInterface $entityManager
+    ): Response
+    {
+
+        $description = $request->request->get('menu_description') ?? $request->request->get('description');
+        if (!is_string($description) || trim($description) === '') {
+            return $this->json(['error' => 'Description invalide'], Response::HTTP_BAD_REQUEST);
+        }
+
+
+
+
+        $menu->setDescription(trim($description));
+        $entityManager->flush();
+
+        return $this->json([
+            'status' => 'ok',
+            'description' => $menu->getDescription(),
         ]);
     }
 

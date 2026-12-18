@@ -179,50 +179,51 @@ addMenuElementButtons.forEach(button => {
 
 document.addEventListener('click', async (event) => {
     const updateBtn = event.target.closest('.button-update-menu-element');
-    if (updateBtn) {
-        const metId = updateBtn.dataset.metId;
-        if (!metId) {
-            console.error('data-met-id manquant sur ce bouton :', updateBtn);
-            alert('ID du met introuvable.');
-            return;
-        }
+    if (!updateBtn) return;
 
-        const container = updateBtn.closest('li') || updateBtn.closest('div');
-        const span = container?.querySelector('.met-nom') || container?.querySelector('span');
-        if (!span) return;
+    const metId = updateBtn.dataset.metId;
+    if (!metId) {
+        console.error('data-met-id manquant sur ce bouton :', updateBtn);
+        alert('ID du met introuvable.');
+        return;
+    }
 
-        const nouveauTexte = prompt('Modifier le nom :', span.textContent.trim());
-        if (!nouveauTexte || nouveauTexte.trim() === '') return;
+    const container = updateBtn.closest('li') || updateBtn.closest('div');
+    const span = container?.querySelector('.met-nom') || container?.querySelector('span');
+    if (!span) return;
 
-        const nomPropre = nouveauTexte.trim();
-        const ancienNom = span.textContent;
-        span.textContent = nomPropre;
+    const nouveauTexte = prompt('Modifier le nom :', span.textContent.trim());
+    if (!nouveauTexte || nouveauTexte.trim() === '') return;
 
-        const form = document.getElementById('form-update-met');
-        const formData = new FormData(form);
-        formData.set('met_id', metId);
-        formData.set('nom', nomPropre);
+    const nomPropre = nouveauTexte.trim();
+    const ancienNom = span.textContent;
+    span.textContent = nomPropre;
 
-        try {
-            const response = await fetch(form.action, {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'X-Requested-With': 'XMLHttpRequest'
-                }
-            });
+    const form = document.getElementById('form-update-met');
+    const formData = new FormData(form);
+    formData.set('met_id', metId);
+    formData.set('nom', nomPropre);
 
-            if (!response.ok) {
-                const errText = await response.text();
-                console.error('Erreur HTTP updateMet:', response.status, errText);
-                span.textContent = ancienNom;
-                alert(`Erreur ${response.status} lors de la modification en base.`);
+    try {
+        const response = await fetch(form.action, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
             }
-        } catch (error) {
-            console.error('Erreur fetch updateMet:', error);
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            console.error('Erreur HTTP updateMet:', response.status, data);
             span.textContent = ancienNom;
-            alert('Erreur réseau lors de la modification.');
+            alert(data.error || `Erreur ${response.status} lors de la modification en base.`);
         }
+    } catch (error) {
+        console.error('Erreur fetch updateMet:', error);
+        span.textContent = ancienNom;
+        alert('Erreur réseau lors de la modification.');
     }
 });
 
@@ -243,6 +244,114 @@ updateButtonsTitle.forEach(button => {
 
             document.getElementById('form-update-menu').requestSubmit();
         }
+    });
+});
+
+
+document.querySelectorAll('.button-link-existing-met').forEach(button => {
+    button.addEventListener('click', async () => {
+        const select = button.previousElementSibling;
+        const metId = select ? select.value : '';
+        if (!metId) return;
+
+        const form = document.getElementById('form-add-met');
+        const attachUrl = form.action.replace('/met/add', '/met/attach');
+        const formData = new FormData();
+        formData.set('met_id', metId);
+
+        try {
+            const response = await fetch(attachUrl, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            });
+
+            const data = await response.json().catch(() => ({}));
+            console.log('Réponse attachMet:', response.status, data);
+
+            if (!response.ok) {
+                alert(data.error || `Erreur ${response.status} lors de l'ajout.`);
+                return;
+            }
+
+            // Trouver le bon <ul> même s'il y a un <input> entre le bouton et la liste
+            let sibling = button.nextElementSibling;
+            while (sibling && sibling.tagName !== 'UL') {
+                sibling = sibling.nextElementSibling;
+            }
+
+            if (sibling && sibling.tagName === 'UL') {
+                const firstDeleteBtn = document.querySelector('.button-delete-menu-element');
+                const detachUrl = firstDeleteBtn?.dataset.detachUrl || '';
+                const deleteUrl = firstDeleteBtn?.dataset.deleteUrl || '';
+
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <div>
+                        <span class="met-nom">${data.nom}</span>
+                        <button type="button" class="button-update-menu-element" data-met-id="${data.met_id}">Modifier</button>
+                        <button
+                            type="button"
+                            class="button-delete-menu-element"
+                            data-met-id="${data.met_id}"
+                            data-detach-url="${detachUrl}"
+                            data-delete-url="${deleteUrl}"
+                        >Supprimer</button>
+                    </div>`;
+                sibling.appendChild(li);
+            }
+
+            select.value = '';
+        } catch (error) {
+            console.error('Erreur fetch attachMet:', error);
+            alert("Erreur réseau lors de l'ajout.");
+        }
+    });
+});
+
+const updateDescriptionButton = document.querySelectorAll('.button-update-menu-description');
+
+updateDescriptionButton.forEach(button => {
+    button.addEventListener('click', async () => {
+
+        const p = button.previousElementSibling;
+        if (!p) return;
+        const texteActuel = p.textContent.replace(/^Description\s*:\s*/i, '').trim();
+        const nouveauTexte = prompt('Modifier la description', texteActuel);
+        if (!nouveauTexte || nouveauTexte.trim() === '') {
+            return;
+        }
+        const descriptionPropre = nouveauTexte.trim();
+        const ancienTexte = p.textContent;
+
+        const form = document.getElementById('form-update-description');
+        const formData = new FormData(form);
+        formData.set('menu_description', descriptionPropre);
+
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                console.error('Erreur HTTP updateDescription:', response.status, data);
+                p.textContent = ancienTexte;
+                alert(data.error || `Erreur ${response.status} lors de la modification en base.`);
+                return;
+            }
+            p.textContent = `Description : ${data.description ?? descriptionPropre}`;
+        } catch (error) {
+            console.error('Erreur fetch updateMet:', error);
+            p.textContent = ancienTexte;
+            alert('Erreur réseau lors de la modification.');        }
+
     });
 });
 
