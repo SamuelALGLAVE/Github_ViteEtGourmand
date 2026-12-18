@@ -27,28 +27,28 @@
       id="form-update-menu" data-turbo="false">
     {# data-turbo="false" permet deconserver les fonctionnalités dynamiques de lapage #}
     <input type="hidden" name="titre" id="new-menu-title">
-
-
-
-
 </form>
 
 <form action="{{ path('menu-management-met-update', {'id': menu.id}) }}"
       method="POST"
       id="form-update-met" data-turbo="false">
     {# data-turbo="false" permet deconserver les fonctionnalités dynamiques de lapage #}
-
-
-
-
     <input type="hidden" name="met_id" id="update-met-id">
     <input type="hidden" name="nom" id="update-met-nom">
 </form>
 
+<form action="{{ path('menu-management-met-add', {'id': menu.id}) }}"
+      method="POST"
+      id="form-add-met" data-turbo="false">
+    {# data-turbo="false" permet deconserver les fonctionnalités dynamiques de lapage #}
+    <input type="hidden" name="nom" id="add-met-nom">
+</form>
+
+
 <br>
 <h3>Entrées</h3>
 {% set entrees = menu.mets|filter(item => item.type is not null and item.type.value == 'entree') %}
-<button type="button" class="button-add-menu-element">Ajouter entrée</button>
+<button type="button" class="button-add-menu-element" data-met-type="entree">Ajouter entrée</button>
 <input type="text" class="input-add-met" placeholder="Nouvelle entrée">
 <ul>
     {% for entree in entrees %}
@@ -56,7 +56,14 @@
             <div>
                 <span class="met-nom">{{ entree.nom }}</span>
                 <button type="button" class="button-update-menu-element" data-met-id="{{ entree.id }}">Modifier</button>
-                <button type="button" class="button-delete-menu-element" data-met-id="{{ entree.id }}">Supprimer</button>
+                <button
+                    type="button"
+                    class="button-delete-menu-element"
+                    data-met-id="{{ entree.id }}"
+                    data-detach-url="{{ path('menu-management-met-detach', {'id': menu.id}) }}"
+                    data-delete-url="{{ path('menu-management-met-delete', {'id': menu.id}) }}" >
+                    Supprimer
+                </button>
             </div>
         </li>
     {% endfor %}
@@ -64,7 +71,7 @@
 
 <h3>Plats</h3>
 {% set plats = menu.mets|filter(item => item.type is not null and item.type.value == 'plat') %}
-<button type="button" class="button-add-menu-element">Ajouter plat</button>
+<button type="button" class="button-add-menu-element" data-met-type="plat">Ajouter plat</button>
 <input type="text" class="input-add-met" placeholder="Nouveau plat">
 <ul>
     {% for plat in plats %}
@@ -72,7 +79,14 @@
             <div>
                 <span class="met-nom">{{ plat.nom }}</span>
                 <button type="button" class="button-update-menu-element" data-met-id="{{ plat.id }}">Modifier</button>
-                <button type="button" class="button-delete-menu-element" data-met-id="{{ plat.id }}">Supprimer</button>
+                <button
+                    type="button"
+                    class="button-delete-menu-element"
+                    data-met-id="{{ plat.id }}"
+                    data-detach-url="{{ path('menu-management-met-detach', {'id': menu.id}) }}"
+                    data-delete-url="{{ path('menu-management-met-delete', {'id': menu.id}) }}" >
+                    Supprimer
+                </button>
             </div>
         </li>
     {% endfor %}
@@ -80,15 +94,23 @@
 
 <h3>Desserts</h3>
 {% set desserts = menu.mets|filter(item => item.type is not null and item.type.value == 'dessert') %}
-<button type="button" class="button-add-menu-element">Ajouter Dessert</button>
+<button type="button" class="button-add-menu-element" data-met-type="dessert">Ajouter Dessert</button>
 <input type="text" class="input-add-met" placeholder="Nouveau dessert">
 <ul>
     {% for dessert in desserts %}
         <li>
             <div>
                 <span class="met-nom">{{ dessert.nom }}</span>
-                <button type="button" class="button-update-menu-element" data-met-id="{{ dessert.id }}">Modifier</button>
-                <button type="button" class="button-delete-menu-element" data-met-id="{{ dessert.id }}">Supprimer</button>
+                <button type="button" class="button-update-menu-element" data-met-id="{{ dessert.id }}">Modifier
+                </button>
+                <button
+                    type="button"
+                    class="button-delete-menu-element"
+                    data-met-id="{{ dessert.id }}"
+                    data-detach-url="{{ path('menu-management-met-detach', {'id': menu.id}) }}"
+                    data-delete-url="{{ path('menu-management-met-delete', {'id': menu.id}) }}" >
+                    Supprimer
+                </button>
             </div>
         </li>
     {% endfor %}

@@ -47,22 +47,73 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-const deleteMenuElementButtons = document.querySelectorAll('.button-delete-menu-element');
+document.addEventListener('click', async (event) => {
+    const deleteBtn = event.target.closest('.button-delete-menu-element');
+    if (!deleteBtn) return;
 
+    const metId = deleteBtn.dataset.metId;
+    const li = deleteBtn.closest('li');
 
-deleteMenuElementButtons.forEach(button => {
-    button.addEventListener('click', () => {
-        button.closest('li').remove();
-    });
+    const choix = prompt(
+        'Que veux-tu faire ?\n' +
+        '1 - Retirer uniquement de ce menu\n' +
+        '2 - Supprimer définitivement de la base de données',
+        '1'
+    );
+
+    if (choix !== '1' && choix !== '2') {
+        return; // Annulé ou choix non valide
+    }
+
+    const mode = choix === '2' ? 'delete' : 'detach';
+    const url = mode === 'delete'
+        ? deleteBtn.dataset.deleteUrl
+        : deleteBtn.dataset.detachUrl;
+
+    // Si l'élément n'a pas encore d'ID/URL (cas d'un ajout non enregistré), on le retire juste du DOM
+    if (!metId || !url) {
+        if (li) li.remove();
+        return;
+    }
+
+    const formData = new FormData();
+    formData.set('met_id', metId);
+
+    try {
+        const response = await fetch(url, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        });
+
+        if (!response.ok) {
+            const errText = await response.text();
+            console.error('Erreur HTTP suppression/retrait:', response.status, errText);
+            alert(`Erreur ${response.status} lors de l'opération.`);
+            return;
+        }
+
+        // Suppression visuelle sur la page uniquement si la requête a réussi
+        if (li) {
+            li.remove();
+        }
+    } catch (error) {
+        console.error('Erreur réseau suppression/retrait:', error);
+        alert("Erreur réseau lors de l'opération.");
+    }
 });
 
 const addMenuElementButtons = document.querySelectorAll('.button-add-menu-element');
 
-
 addMenuElementButtons.forEach(button => {
-    button.addEventListener('click', () => {
-        const entry = button.nextElementSibling.value;
-        const liste = button.nextElementSibling.nextElementSibling;
+    button.addEventListener('click', async () => {
+        const input = button.nextElementSibling;
+        const entry = input.value.trim();
+        if (!entry) return;
+
+        const liste = input.nextElementSibling;
         const nouvelElement = document.createElement("li");
 
         nouvelElement.innerHTML = `
@@ -70,16 +121,16 @@ addMenuElementButtons.forEach(button => {
             <button type="button" class="button-update-menu-element">Modifier</button>
             <button type="button" class="button-delete-menu-element">Supprimer</button>`;
         liste.appendChild(nouvelElement);
+
+        const span = nouvelElement.querySelector('span');
         const deleteButton = nouvelElement.querySelector('.button-delete-menu-element');
+        const updateButton = nouvelElement.querySelector('.button-update-menu-element');
 
         deleteButton.addEventListener('click', () => {
             nouvelElement.remove();
         });
-        const updateButton = nouvelElement.querySelector('.button-update-menu-element');
 
         updateButton.addEventListener('click', () => {
-            const span = nouvelElement.querySelector('span');
-
             const nouveauTexte = prompt(
                 'Modifier le nom :',
                 span.textContent
@@ -89,6 +140,40 @@ addMenuElementButtons.forEach(button => {
                 span.textContent = nouveauTexte;
             }
         });
+
+        const form = document.getElementById('form-add-met');
+        const formData = new FormData(form);
+        formData.set('nom', entry);
+        if (button.dataset.metType) {
+            formData.set('type', button.dataset.metType);
+        }
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            });
+
+            if (!response.ok) {
+                const errText = await response.text();
+                console.error('Erreur HTTP addMet:', response.status, errText);
+                alert(`Erreur ${response.status} lors de l'ajout en base.`);
+                return;
+            }
+
+            const data = await response.json();
+            if (data.met_id) {
+                updateButton.dataset.metId = data.met_id;
+                deleteButton.dataset.metId = data.met_id;
+            }
+            input.value = '';
+        } catch (error) {
+            console.error('Erreur fetch addMet:', error);
+            alert("Erreur réseau lors de l'ajout.");
+        }
     });
 });
 
