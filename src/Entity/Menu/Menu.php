@@ -44,6 +44,9 @@ class Menu
     #[ORM\ManyToMany(targetEntity: Regime::class, mappedBy: 'menus')]
     private Collection $regimes;
 
+
+
+
     /**
      * @var Collection<int, Theme>
      */
@@ -199,4 +202,18 @@ class Menu
 
         return $this;
     }
+
+    public function getAllergenes(): Collection
+    {
+        $menuAllergenes = [];
+
+        foreach ($this->getMets() as $met) {
+            foreach ($met->getAllergenes() as $allergene) {
+                $menuAllergenes[$allergene->getId()] = $allergene;
+            }
+        }
+
+        return new ArrayCollection(array_values($menuAllergenes));
+    }
+
 }

@@ -6,9 +6,7 @@ use App\Entity\Menu\Met;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
-/**
- * @extends ServiceEntityRepository<Met>
- */
+
 class MetRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)

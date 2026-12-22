@@ -51,6 +51,44 @@
         <input type="hidden" name="menu_description" id="new-menu-description">
     </form>
 
+    <form action="{{ path('menu-management-regime-add', {'id': menu.id}) }}"
+          method="POST"
+          id="form-add-regime" data-turbo="false">
+        {# data-turbo="false" permet deconserver les fonctionnalités dynamiques de lapage #}
+        <input type="hidden" name="libelle" id="add-regime-libelle">
+    </form>
+
+    <form action="{{ path('menu-management-met-update', {'id': menu.id}) }}"
+          method="POST"
+          id="form-update-regime" data-turbo="false">
+        {# data-turbo="false" permet deconserver les fonctionnalités dynamiques de lapage #}
+        <input type="hidden" name="regime_id" id="update-regime-id">
+        <input type="hidden" name="libelle" id="update-regime-libelle">
+    </form>
+
+    <form action="{{ path('menu-management-allergene-add', {'id': menu.id}) }}"
+          method="POST"
+          id="form-add-allergene" data-turbo="false">
+        {# data-turbo="false" permet deconserver les fonctionnalités dynamiques de la page #}
+        <input type="hidden" name="libelle" id="add-allergene-libelle">
+    </form>
+
+    <form action="{{ path('menu-management-allergene-update', {'id': menu.id}) }}"
+          method="POST"
+          id="form-update-allergene" data-turbo="false">
+        {# data-turbo="false" permet deconserver les fonctionnalités dynamiques de lapage #}
+        <input type="hidden" name="allergene_id" id="update-allergene-id">
+        <input type="hidden" name="libelle" id="update-allergene-libelle">
+    </form>
+
+    <form action="{{ path('menu-management-stock-update', {'id': menu.id}) }}"
+          method="POST"
+          id="form-update-stock" data-turbo="false">
+        {# data-turbo="false" permet deconserver les fonctionnalités dynamiques de lapage #}
+        <input type="hidden" name="menu_stock" id="new-menu-stock">
+    </form>
+
+
 
     <br>
     <h3>Entrées</h3>
@@ -151,8 +189,136 @@
     <br>
     <h3>Autres données</h3>
 
-    <p>Description : {{ menu.description }}</p> <button type="button" class="button-update-menu-description">Modifier</button><br>
+    <p>Description : {{ menu.description }}</p>
+    <button type="button" class="button-update-menu-description">Modifier</button><br>
+    <p>Régime(s)</p><br>
+    {% set regimes = menu.regimes %}
+    {% set regimes_dispos = tous_les_regimes %}
+    <select class="select-existing-regime">
+        <option value="">-- Choisir un régime existant --</option>
+        {% for regime in regimes_dispos %}
+            <option value="{{ regime.id }}">{{ regime.libelle }}</option>
+        {% endfor %}
+    </select>
+    <button type="button" class="button-link-existing-regime">Ajouter au menu</button><br>
+    <button type="button" class="button-add-menu-regime"
+            data-regime-add-url="{{ path('menu-management-regime-add', {'id': menu.id}) }}">Ajouter régime
+    </button>
+
+    <input type="text" class="input-add-regime" placeholder="Nouveau régime">
+    <ul>
+        {% for regime in regimes %}
+            <li>
+                <div>
+                    <span class="regime">{{ regime.libelle }}</span>
+                    <button type="button" class="button-update-menu-regime" data-regime-id="{{ regime.id }}">Modifier
+                    </button>
+                    <button
+                        type="button"
+                        class="button-delete-regime"
+                        data-regime-id="{{ regime.id }}"
+                        data-detach-url="{{ path('menu-management-regime-detach', {'id': menu.id}) }}"
+                        data-delete-url="{{ path('menu-management-regime-delete', {'id': menu.id}) }}">
+                        Supprimer
+                    </button>
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+    <br>
+
+
+    {# Associer un allergène existant #}
+    <p>Allergène(s)</p><br>
+
+    {% set allergenes = allergenes_menu %}
+    {% set allergenes_dispos = tous_les_allergenes %}
+
+    {# Sélection du met concerné #}
+    <label for="select-met-allergene">Choisir un met :</label>
+
+    <select id="select-met-allergene" class="select-met-allergene">
+        <option value="">-- Choisir un met --</option>
+
+        {% for met in menu.mets %}
+            <option value="{{ met.id }}">
+                {{ met.nom }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <br>
+
+    {# Ajouter un allergène existant #}
+    <select class="select-existing-allergene">
+        <option value="">-- Choisir un allergène existant --</option>
+
+        {% for allergene in allergenes_dispos %}
+            <option value="{{ allergene.id }}">
+                {{ allergene.libelle }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="button"
+            class="button-link-existing-allergene"
+            data-add-url="{{ path('menu-management-allergene-add', {'id': menu.id}) }}">
+        Ajouter au met
+    </button>
+
+    <br>
+
+    {# Créer un nouvel allergène #}
+    <input type="text"
+           class="input-add-allergene"
+           placeholder="Nouvel allergène">
+
+    <button type="button"
+            class="button-add-menu-allergene"
+            data-add-url="{{ path('menu-management-allergene-add', {'id': menu.id}) }}"
+            data-detach-url="{{ path('menu-management-allergene-detach', {'id': menu.id}) }}"
+            data-delete-url="{{ path('menu-management-allergene-delete', {'id': menu.id}) }}">
+        Créer et ajouter
+    </button>
+
+    <br>
+
+    {# Affichage des allergènes actuels du menu #}
+    <h4>Allergènes présents dans le menu</h4>
+
+    <ul class="liste-allergenes-menu">
+        {% for allergene in allergenes %}
+            <li>
+                <div>
+                    <span class="allergene">{{ allergene.libelle }}</span>
+
+                    <button type="button"
+                            class="button-update-menu-allergene"
+                            data-allergene-id="{{ allergene.id }}">
+                        Modifier
+                    </button>
+
+                    <button type="button"
+                            class="button-delete-allergene"
+                            data-allergene-id="{{ allergene.id }}"
+                            data-detach-url="{{ path('menu-management-allergene-detach', {'id': menu.id}) }}"
+                            data-delete-url="{{ path('menu-management-allergene-delete', {'id': menu.id}) }}">
+                        Supprimer
+                    </button>
+                </div>
+            </li>
+        {% else %}
+            <li>Aucun allergène renseigné.</li>
+        {% endfor %}
+    </ul>
+
+    <p>Stock : {{ menu.quantiterestante }}</p>
+    <button type="button" class="button-update-menu-stock">Modifier</button>
+    <br>
+    <p>Régime(s)</p><br>
 
     <div class="col-md-6 "><a class="suppress-button" href="/">Supprimer menu</a>
+        <br>
+    </div>
 
 {% endblock %}
