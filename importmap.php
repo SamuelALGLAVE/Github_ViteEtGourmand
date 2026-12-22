@@ -25,6 +25,10 @@ return [
     'finance' => [
         'path' => './assets/finance.js',
     ],
+    'orderMenu' => [
+        'path' => './assets/orderMenu.js',
+        'entrypoint' => true,
+    ],
     '@hotwired/stimulus' => [
         'version' => '3.2.2',
     ],
@@ -56,5 +60,8 @@ return [
     ],
     '@kurkle/color' => [
         'version' => '0.6.6',
+    ],
+    '@symfony/ux-live-component' => [
+        'path' => './vendor/symfony/ux-live-component/assets/dist/live_controller.js',
     ],
 ];
