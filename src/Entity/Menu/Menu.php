@@ -2,6 +2,7 @@
 
 namespace App\Entity\Menu;
 
+use App\Entity\Commande;
 use App\Entity\Menu\Met;
 use App\Repository\MenuRepository;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -53,11 +54,18 @@ class Menu
     #[ORM\ManyToMany(targetEntity: Theme::class, inversedBy: 'menus')]
     private Collection $themes;
 
+    /**
+     * @var Collection<int, Commande>
+     */
+    #[ORM\ManyToMany(targetEntity: Commande::class, mappedBy: 'menus')]
+    private Collection $commandes;
+
     public function __construct()
     {
         $this->mets = new ArrayCollection();
         $this->regimes = new ArrayCollection();
         $this->themes = new ArrayCollection();
+        $this->commandes = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -214,6 +222,33 @@ class Menu
         }
 
         return new ArrayCollection(array_values($menuAllergenes));
+    }
+
+    /**
+     * @return Collection<int, Commande>
+     */
+    public function getCommandes(): Collection
+    {
+        return $this->commandes;
+    }
+
+    public function addCommande(Commande $commande): static
+    {
+        if (!$this->commandes->contains($commande)) {
+            $this->commandes->add($commande);
+            $commande->addMenu($this);
+        }
+
+        return $this;
+    }
+
+    public function removeCommande(Commande $commande): static
+    {
+        if ($this->commandes->removeElement($commande)) {
+            $commande->removeMenu($this);
+        }
+
+        return $this;
     }
 
 }

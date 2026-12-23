@@ -34,7 +34,7 @@ class Met
     /**
      * @var Collection<int, Allergene>
      */
-    #[ORM\ManyToMany(targetEntity: Allergene::class)]
+    #[ORM\ManyToMany(targetEntity: Allergene::class, inversedBy: 'mets')]
     private Collection $allergenes;
 
     public function __construct()
