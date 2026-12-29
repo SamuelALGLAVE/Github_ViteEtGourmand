@@ -1,8 +1,11 @@
 <?php
 
-namespace App\Entity;
+namespace App\Entity\User;
 
 use App\Repository\UtilisateurRepository;
+use App\Entity\Order\Avis;
+use App\Entity\Order\Commande;
+
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -51,9 +54,9 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 255)]
     private ?string $adressePostale = null;
 
-    #[ORM\ManyToOne(inversedBy: 'utilisateurs')]
-    #[ORM\JoinColumn(nullable: false)]
-    private ?Role $role = null;
+#[ORM\ManyToOne(targetEntity: \App\Entity\User\Role::class, inversedBy: 'utilisateurs')]
+#[ORM\JoinColumn(nullable: false)]
+private ?Role $role = null;
 
     /**
      * @var Collection<int, Avis>
@@ -144,7 +147,7 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     {
         $data = (array) $this;
         $data["\0" . self::class . "\0password"] = hash('crc32c', $this->password);
-        
+
         return $data;
     }
 

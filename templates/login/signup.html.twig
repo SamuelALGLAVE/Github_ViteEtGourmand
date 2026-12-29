@@ -4,20 +4,25 @@
 
 {% block body %}
     <h1 class="h1 page-title ">Créer un compte</h1>
-    <form class="register-form">
+    <form class="register-form" action="{{ path('signup-validation') }}"
+            method="POST"
+            id="form-signup" data-turbo="false">
         {#  {% if error %}
             <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
         {% endif %}
         #}
 
 
-        <input class="nom input-signup" type="text" placeholder="Nom">
-        <input class="telephone input-signup" type="tel" placeholder="Téléphone">
-        <input class="email input-signup" type="email" placeholder="E-mail">
-        <label class="adresse ">Adresse</label>
-        <input class="num-voie input-signup" type="text" placeholder="Numéro et voie">
-        <input class="ville input-signup" type="text" placeholder="Ville">
-        <input class="cp input-signup" type="text" placeholder="Code postal">
+        <input id ="nom"  name="nom" class="input-signup" type="text" placeholder="Nom"required>
+        <input id ="prenom" name="prenom" class="input-signup" type="text" placeholder="Prénom"required>
+        <input id ="telephone" name="telephone"class=" input-signup" type="tel" placeholder="Téléphone"required>
+        <input id ="email" name="email" class="input-signup" type="email" placeholder="E-mail"required>
+        <label id ="adresse" name="adresse" class=" ">Adresse</label>
+        <input id ="num-voie" name="num-voie" class="input-signup" type="text" placeholder="Numéro et voie"required>
+        <input id ="ville" name="ville" class="input-signup" type="text" placeholder="Ville"required>
+        <input id ="cp" name="cp" class="input-signup" type="text" placeholder="Code postal"required>
+        <input type="password" name="password" id="password" class="input-signup"  placeholder="Mot de passe" required>
+        <input type="password" name="confirm-password" id="confirm-password" class="input-signup"   placeholder="Confirmation mot de passe" required>
 
 
         {#
@@ -29,11 +34,11 @@
             <label for="_remember_me">Remember me</label>
         </div>
         #}
-
+    <button id='signup-button' class="btn btn-lg btn-primary" type="submit">
+        Valider
+    </button>
 
     </form>
     <br>
-    <button class="btn btn-lg btn-primary" type="submit">
-        Valider
-    </button>
+
 {% endblock %}

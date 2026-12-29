@@ -1,10 +1,12 @@
 <?php
 
-namespace App\Entity;
+namespace App\Entity\Order;
 
 use App\Repository\AvisRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use App\Entity\user\Utilisateur;
+
 
 #[ORM\Entity(repositoryClass: AvisRepository::class)]
 class Avis
