@@ -54,9 +54,9 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 255)]
     private ?string $adressePostale = null;
 
-#[ORM\ManyToOne(targetEntity: \App\Entity\User\Role::class, inversedBy: 'utilisateurs')]
-#[ORM\JoinColumn(nullable: false)]
-private ?Role $role = null;
+//#[ORM\ManyToOne(targetEntity: \App\Entity\User\Role::class, inversedBy: 'utilisateurs')]
+//#[ORM\JoinColumn(nullable: false)]
+//private ?Role $role = null;
 
     /**
      * @var Collection<int, Avis>
@@ -229,17 +229,17 @@ private ?Role $role = null;
         return $this;
     }
 
-    public function getRole(): ?Role
+   /* public function getRole(): ?Role
     {
         return $this->role;
-    }
+    }*/
 
-    public function setRole(?Role $role): static
+   /* public function setRole(?Role $role): static
     {
         $this->role = $role;
 
         return $this;
-    }
+    }*/
 
     /**
      * @return Collection<int, Avis>

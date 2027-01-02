@@ -17,7 +17,7 @@
 
         <label for="password" class="d-block text-center">Mot de passe</label>
         <input type="password" name="_password" id="password" class="form-control w-50 mx-auto input" autocomplete="current-password" required>
-        {#<input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">#}
+        <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
 
         {#
         Uncomment this section and add a remember_me option below your firewall to activate remember me functionality.
@@ -33,4 +33,8 @@
             Se connecter
         </button>
     </form>
+
+{% if app.user %}
+    <a href="{{ path('logout') }}">Se déconnecter</a>
+{% endif %}
 {% endblock %}
